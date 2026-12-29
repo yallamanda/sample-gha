@@ -1,0 +1,22 @@
+name: Sample-CI
+
+on: 
+  push: 
+   branches: 
+     - '*' # It means all branches
+     - main
+
+jobs:
+   sample:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out code
+        uses: actions/checkout@v4
+      - name: sample linux command
+        shell: bash
+        run: echo " This is Sample workflow "
+        
+     
+  
+     
+ 
