@@ -1,11 +1,11 @@
 name: Sample-CI
-
 on: 
-  push: 
-   branches: 
-     - '*' # It means all branches
-     - main
-
+  # push: 
+  #  branches: 
+  #    - '*' # It means all branches
+  #    - main
+  
+  workflow_dispatch: 
 jobs:
    sample:
     runs-on: ubuntu-latest
