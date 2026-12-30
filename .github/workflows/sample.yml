@@ -1,52 +1,56 @@
+
 name: Sample-CI
-on: 
-  # push: 
-  #  branches: 
-  #    - '*' # It means all branches
-  #    - main
-  
-  workflow_dispatch: 
-   inputs:
-     env:
-      type: string
-      default: "dev"
-      description: 'user must pass env name dev, qa, stg'
-      required: false
+
+on:
+  # push:
+  #   branches:
+  #     - '*'   # All branches
+  #     - main
+
+  workflow_dispatch:
+    inputs:
+      env:
+        type: string
+        default: "dev"
+        description: "User must pass env name: dev, qa, stg"
+        required: false
+
       count:
-      type: number
-      description: 'user must pass count 1-1000'
-      required: true
-     enable_data:
-       type: boolean
-       default: true
-       required: false
-       description: 'enable data steps'
-       app_name:
-       type: choice
-       options:
-         - frontend
-         - backend
-         - api
-         - functions
-       required: true
-       
+        type: number
+        description: "User must pass count 1-1000"
+        required: true
+
+      enable_data:
+        type: boolean
+        default: true
+        required: false
+        description: "Enable data steps"
+
+      app_name:
+        type: choice
+        options:
+          - frontend
+          - backend
+          - api
+          - functions
+        required: true
+        description: "Select application name"
+
 jobs:
-   sample:
+  sample:
     runs-on: ubuntu-latest
+
     steps:
-      - name: check out code
+      - name: Check out code
         uses: actions/checkout@v4
-      - name: sample linux command
+
+      - name: Sample Linux command
         shell: bash
-        run: echo " This is Sample workflow "
+        run: echo "This is Sample workflow"
 
       - name: Print inputs
         run: |
-          echo "Env is ${{github.event.inputs.env }} "
-          echo " count  number is equal to  ${{ github.event.inputs.count }}"
-          echo "app_name is ${{ github.event.inputs.app_name }}"
-        
-     
-  
-     
- 
+          echo "Env is ${{ inputs.env }}"
+          echo "Count is ${{ inputs.count }}"
+          echo "Enable data is ${{ inputs.enable_data }}"
+          echo "App name is ${{ inputs.app_name }}"
