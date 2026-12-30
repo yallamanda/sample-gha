@@ -6,6 +6,12 @@ on:
   #    - main
   
   workflow_dispatch: 
+   inputs:
+     env:
+      type: boolean
+      default: "dev"
+      description: "user must be pass env names like dev,qa,uat"
+       
 jobs:
    sample:
     runs-on: ubuntu-latest
